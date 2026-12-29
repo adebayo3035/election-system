@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0ea5e9">
+    <title>Vote recorded · Kingrem Election</title>
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/kiosk.css">
+</head>
+<body>
+    <div class="kiosk-shell">
+        <div class="kiosk-header">
+            <div class="kiosk-logo" id="brand-logo">K</div>
+            <h1 class="kiosk-title" id="kiosk-title">Kingrem Election</h1>
+        </div>
+
+        <div class="kiosk-card">
+            <div class="kiosk-thanks">
+                <div class="kiosk-success-icon">✓</div>
+                <h2>Thank you for voting!</h2>
+                <p>Your vote has been recorded securely.</p>
+
+                <div class="receipt-box">
+                    <div class="receipt-label">Your receipt</div>
+                    <div class="receipt-code" id="receipt-code">—</div>
+                </div>
+
+                <div class="countdown">
+                    <div class="countdown-number" id="countdown-number">5</div>
+                    <div class="countdown-label">Returning to start…</div>
+                </div>
+
+                <button class="btn kiosk-cta" id="next-voter-btn" type="button">
+                    Next voter →
+                </button>
+            </div>
+        </div>
+
+        <div class="kiosk-footer">Please hand the device to the next voter.</div>
+    </div>
+
+    <script src="../assets/js/kiosk.js"></script>
+    <script src="../assets/js/vote-confirm.js"></script>
+</body>
+</html>

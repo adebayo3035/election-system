@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Signup · Kingrem Election</title>
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+    <div class="auth-shell">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="brand-logo" id="auth-logo">K</div>
+                <h1 class="auth-title" id="signup-title">Create admin account</h1>
+                <p class="auth-subtitle" id="signup-subtitle">Set up the election management account</p>
+            </div>
+            <form id="signup-form" novalidate>
+                <div class="field">
+                    <label class="label" for="name">Full name</label>
+                    <input class="input" type="text" id="name" name="name" required placeholder="Your name">
+                </div>
+                <div class="field">
+                    <label class="label" for="email">Email</label>
+                    <input class="input" type="email" id="email" name="email" required placeholder="you@example.com">
+                </div>
+                <div class="field">
+                    <label class="label" for="password">Password</label>
+                    <input class="input" type="password" id="password" name="password" required placeholder="At least 8 characters">
+                    <div class="field-hint">Use at least 8 characters.</div>
+                </div>
+                <div class="field hidden" id="invite-field">
+                    <label class="label" for="invite_code">Invite code</label>
+                    <input class="input mono" type="text" id="invite_code" name="invite_code" placeholder="XXXX-XXXX" style="text-transform:uppercase;">
+                    <div class="field-hint">Ask an existing admin for an invite code.</div>
+                </div>
+                <button type="submit" class="btn btn-lg" id="signup-btn" style="width:100%;">
+                    Create account
+                </button>
+            </form>
+            <div class="auth-footer">
+                Already have an account? <a href="login.html">Sign in</a>
+            </div>
+        </div>
+    </div>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/ui.js"></script>
+    <script src="../assets/js/signup.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Login · Kingrem Election</title>
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+    <div class="auth-shell">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="brand-logo" id="auth-logo">K</div>
+                <h1 class="auth-title">Welcome back</h1>
+                <p class="auth-subtitle" id="auth-subtitle">Sign in to manage the election</p>
+            </div>
+            <form id="login-form" novalidate>
+                <div class="field">
+                    <label class="label" for="email">Email</label>
+                    <input class="input" type="email" id="email" name="email" autocomplete="username" required placeholder="you@example.com">
+                </div>
+                <div class="field">
+                    <label class="label" for="password">Password</label>
+                    <input class="input" type="password" id="password" name="password" autocomplete="current-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-lg" id="login-btn" style="width:100%;">
+                    Sign in
+                </button>
+            </form>
+            <div class="auth-footer" id="auth-footer">
+                <span id="signup-link-wrap" class="hidden">
+                    Need an account? <a href="signup.html">Create one</a>
+                </span>
+                <span id="bootstrap-hint" class="hidden">
+                    No admin exists yet. <a href="signup.html">Set up the first admin →</a>
+                </span>
+            </div>
+        </div>
+    </div>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/ui.js"></script>
+    <script src="../assets/js/login.js"></script>
+</body>
+</html>

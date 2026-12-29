@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Settings · Kingrem Election</title>
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+    <div class="admin-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">K</div>
+                <div><span class="brand-name">Kingrem</span></div>
+            </div>
+            <nav id="sidebar-nav"></nav>
+            <div class="sidebar-footer">
+                <span class="admin-name"></span>
+                <a href="#" data-action="logout" style="color:#94a3b8;">Sign out</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Settings</h1>
+                    <p class="page-subtitle">Configure the election, branding, and voter experience</p>
+                </div>
+            </div>
+
+            <div class="card mb-2">
+                <div class="card-header">
+                    <h2 class="card-title">Branding</h2>
+                </div>
+                <div class="card-pad">
+                    <div class="field">
+                        <label class="label">Team name</label>
+                        <input class="input" id="s-team_name">
+                    </div>
+                    <div class="field">
+                        <label class="label">Brand color</label>
+                        <div class="row">
+                            <input type="color" id="s-brand_color_picker" style="height:40px;width:60px;padding:0;border:1px solid var(--border-strong);border-radius:6px;background:#fff;">
+                            <input class="input mono" id="s-brand_color" style="max-width:180px;">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Team logo URL <span class="faint">(optional)</span></label>
+                        <input class="input" id="s-team_logo" placeholder="uploads/logo.png">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-2">
+                <div class="card-header">
+                    <h2 class="card-title">Election</h2>
+                </div>
+                <div class="card-pad">
+                    <div class="field">
+                        <label class="label">Election title</label>
+                        <input class="input" id="s-election_title">
+                    </div>
+                    <div class="row">
+                        <div class="field flex-1">
+                            <label class="label">Year</label>
+                            <input class="input" type="number" id="s-election_year">
+                        </div>
+                        <div class="field flex-1">
+                            <label class="label">Token prefix</label>
+                            <input class="input mono" id="s-token_prefix" style="text-transform:uppercase;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-2">
+                <div class="card-header">
+                    <h2 class="card-title">Voter experience</h2>
+                </div>
+                <div class="card-pad">
+                    <div class="row">
+                        <div class="field flex-1">
+                            <label class="label">Monitor poll interval (seconds)</label>
+                            <input class="input" type="number" min="2" max="60" id="s-monitor_poll_seconds">
+                        </div>
+                        <div class="field flex-1">
+                            <label class="label">Kiosk auto-reset (seconds)</label>
+                            <input class="input" type="number" min="0" max="60" id="s-kiosk_reset_seconds">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Results visibility</label>
+                        <select class="select" id="s-results_visibility">
+                            <option value="admin_only">Admin only</option>
+                            <option value="public">Public</option>
+                        </select>
+                        <div class="field-hint">Controls whether the public results page is visible.</div>
+                    </div>
+                    <div class="field">
+                        <label class="row" style="gap:8px;cursor:pointer;">
+                            <input type="checkbox" id="s-candidate_photo_required">
+                            <span>Require candidate photos</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-2">
+                <div class="card-header">
+                    <h2 class="card-title">Admin invites</h2>
+                </div>
+                <div class="card-pad">
+                    <p class="muted mb-2">Generate a single-use invite code to let another person create an admin account.</p>
+                    <div class="row">
+                        <button class="btn" id="gen-invite-btn">Generate invite code</button>
+                        <span class="muted">or</span>
+                        <input class="input" type="number" id="invite-hours" placeholder="Hours (optional)" style="max-width:200px;">
+                    </div>
+                    <div class="mt-2" id="invite-result"></div>
+                </div>
+            </div>
+
+            <div class="row" style="justify-content:flex-end;gap:10px;">
+                <button class="btn btn-secondary" id="reload-btn">Reset</button>
+                <button class="btn btn-lg" id="save-btn">Save settings</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/ui.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/settings.js"></script>
+</body>
+</html>

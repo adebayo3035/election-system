@@ -1,0 +1,20 @@
+RewriteEngine On
+
+# Keep application and database sources outside the public document root.
+RewriteRule ^(?:app|database)(?:/|$) - [F,L]
+# public/.htaccess
+Options -Indexes
+DirectoryIndex index.html index.php
+
+# Uploads: never execute scripts there
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^uploads/.*\.(php|phtml|phar)$ - [F,L]
+</IfModule>
+
+# Basic hardening headers (optional; skip if XAMPP complains)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "same-origin"
+</IfModule>

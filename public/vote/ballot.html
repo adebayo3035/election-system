@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0ea5e9">
+    <title>Choose candidate · Kingrem Election</title>
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/kiosk.css">
+</head>
+<body>
+    <div class="kiosk-shell">
+        <div class="kiosk-header">
+            <div class="kiosk-logo" id="brand-logo">K</div>
+            <h1 class="kiosk-title" id="kiosk-title">Kingrem Election</h1>
+            <p class="kiosk-subtitle" id="kiosk-subtitle"></p>
+        </div>
+
+        <div class="kiosk-card kiosk-card-wide">
+            <div class="ballot-progress">
+                <span class="ballot-step done">1</span>
+                <span class="ballot-step-line"></span>
+                <span class="ballot-step active">2</span>
+                <span class="ballot-step-line"></span>
+                <span class="ballot-step">3</span>
+            </div>
+
+            <div class="ballot-header">
+                <div class="ballot-position" id="ballot-position"></div>
+                <h2 class="ballot-question">Select your preferred candidate</h2>
+            </div>
+
+            <div id="banner" class="kiosk-banner hidden"></div>
+
+            <div class="ballot-grid" id="ballot-grid"></div>
+
+            <div class="ballot-actions">
+                <button class="btn btn-secondary" id="cancel-btn" type="button">
+                    ← Back
+                </button>
+                <button class="btn btn-lg" id="submit-btn" type="button" disabled>
+                    Submit vote
+                </button>
+            </div>
+        </div>
+
+        <div class="kiosk-footer" id="kiosk-footer"></div>
+    </div>
+
+    <script src="../assets/js/kiosk.js"></script>
+    <script src="../assets/js/vote-ballot.js"></script>
+</body>
+</html>

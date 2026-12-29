@@ -1,0 +1,438 @@
+/* ============================================================
+   Kiosk + public results styling
+   - Full-screen, touch-friendly, minimal
+   - Uses tokens from base.css (--brand, --surface, etc.)
+   ============================================================ */
+
+/* ---- Kiosk shell ---- */
+.kiosk-shell {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(14,165,233,0.10), transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(14,165,233,0.08), transparent 45%),
+        var(--bg);
+    position: relative;
+}
+
+.kiosk-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+.kiosk-logo {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    border-radius: 16px;
+    background: var(--brand);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 26px;
+    overflow: hidden;
+}
+.kiosk-logo img { width: 100%; height: 100%; object-fit: cover; }
+
+.kiosk-title {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+}
+.kiosk-subtitle {
+    margin: 6px 0 0;
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+/* ---- Kiosk card ---- */
+.kiosk-card {
+    width: 100%;
+    max-width: 520px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 34px 30px;
+}
+.kiosk-card.kiosk-card-wide { max-width: 900px; }
+
+/* ---- Token input ---- */
+.kiosk-input {
+    width: 100%;
+    padding: 18px 20px;
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+    border: 2px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.kiosk-input:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.18);
+}
+.kiosk-input::placeholder {
+    color: var(--text-faint);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+.kiosk-cta {
+    width: 100%;
+    padding: 18px 24px;
+    font-size: 17px;
+    font-weight: 700;
+    border-radius: var(--radius);
+    margin-top: 18px;
+}
+
+.kiosk-hint {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* ---- Kiosk error/info banner ---- */
+.kiosk-banner {
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+.kiosk-banner-error {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+.kiosk-banner-info {
+    background: var(--info-bg);
+    color: var(--info);
+    border: 1px solid var(--info);
+}
+
+/* ---- Ballot ---- */
+.ballot-progress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+.ballot-step {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+.ballot-step.active { background: var(--brand); color: #fff; }
+.ballot-step.done { background: var(--success); color: #fff; }
+.ballot-step-line { width: 24px; height: 2px; background: var(--border-strong); }
+
+.ballot-header {
+    text-align: center;
+    margin-bottom: 22px;
+}
+.ballot-position {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+.ballot-question {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.ballot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.ballot-card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+    position: relative;
+    user-select: none;
+}
+.ballot-card:hover {
+    border-color: var(--brand);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+.ballot-card.selected {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.18), var(--shadow);
+}
+.ballot-card.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 16px;
+    box-shadow: var(--shadow);
+}
+.ballot-card .photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: var(--surface-2);
+    display: block;
+}
+.ballot-card .body {
+    padding: 14px 16px 18px;
+    text-align: center;
+}
+.ballot-card .name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+.ballot-card .nickname {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+.ballot-card .manifesto {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.ballot-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* ---- Confirm / Thank you ---- */
+.kiosk-success-icon {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: var(--success-bg);
+    color: var(--success);
+    display: grid;
+    place-items: center;
+    font-size: 40px;
+    margin: 0 auto 18px;
+    animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes popIn {
+    0%   { transform: scale(0);   opacity: 0; }
+    100% { transform: scale(1);   opacity: 1; }
+}
+
+.kiosk-thanks {
+    text-align: center;
+}
+.kiosk-thanks h2 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+.kiosk-thanks p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+.receipt-box {
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin: 20px 0;
+    text-align: center;
+}
+.receipt-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.receipt-code {
+    font-family: var(--mono);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text);
+}
+
+.countdown {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+.countdown-number {
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--brand);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+.countdown-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* ---- Footer on kiosk ---- */
+.kiosk-footer {
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--text-faint);
+    text-align: center;
+}
+
+/* ---- Public results page ---- */
+.pub-shell {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 36px 20px 60px;
+}
+.pub-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+.pub-header .kiosk-logo {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 12px;
+}
+.pub-header h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+.pub-header .pub-subtitle {
+    margin: 6px 0 0;
+    color: var(--text-muted);
+    font-size: 15px;
+}
+.pub-final-badge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--success-bg);
+    color: var(--success);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+.pub-section-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0 0 14px;
+    letter-spacing: -0.01em;
+}
+
+.pub-footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 12px;
+    color: var(--text-faint);
+}
+
+/* Public results page can also use admin's winner-card styling.
+   Importing .winner-card from admin.css is fine, but to keep
+   kiosk/public independent we define a slim variant here. */
+.pub-winner {
+    background: linear-gradient(135deg, var(--brand), var(--brand-600));
+    color: #fff;
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 22px;
+}
+.pub-winner img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255,255,255,0.5);
+    margin-bottom: 14px;
+    background: rgba(255,255,255,0.2);
+}
+.pub-winner .winner-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.85;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+.pub-winner .winner-name {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+.pub-winner .winner-nickname {
+    opacity: 0.85;
+    font-size: 15px;
+    margin-top: 2px;
+}
+.pub-winner .winner-votes {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    font-size: 14px;
+    opacity: 0.92;
+}

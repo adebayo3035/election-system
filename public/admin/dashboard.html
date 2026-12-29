@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard · Kingrem Election</title>
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+
+<body>
+    <div class="admin-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">K</div>
+                <div><span class="brand-name">Kingrem</span></div>
+            </div>
+            <nav id="sidebar-nav"></nav>
+            <div class="sidebar-footer">
+                <span class="admin-name"></span>
+                <button type="button" data-action="logout"
+                    style="background:none;border:none;padding:0;color:#94a3b8;cursor:pointer;font:inherit;">
+                    Sign out
+                </button>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Dashboard</h1>
+                    <p class="page-subtitle">Overview of the election setup and progress</p>
+                </div>
+                <div class="row">
+                    <span id="election-status" class="election-status status-draft">DRAFT</span>
+                </div>
+            </div>
+
+            <div class="stats-grid" id="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Candidates</div>
+                    <div class="stat-value" id="stat-candidates">–</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Tokens</div>
+                    <div class="stat-value" id="stat-tokens">–</div>
+                    <div class="stat-sub" id="stat-tokens-sub"></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Votes cast</div>
+                    <div class="stat-value" id="stat-votes">–</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Turnout</div>
+                    <div class="stat-value" id="stat-turnout">–</div>
+                    <div class="stat-sub" id="stat-turnout-sub"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Election lifecycle</h2>
+                    <span class="muted" style="font-size:13px;" id="election-meta"></span>
+                </div>
+                <div class="card-pad">
+                    <div id="lifecycle-actions"></div>
+                </div>
+            </div>
+
+            <div class="mt-3 card">
+                <div class="card-header">
+                    <h2 class="card-title">Quick links</h2>
+                </div>
+                <div class="card-pad">
+                    <div class="row" style="flex-wrap:wrap;">
+                        <a href="candidates.html" class="btn btn-secondary">Manage candidates</a>
+                        <a href="tokens.html" class="btn btn-secondary">Manage tokens</a>
+                        <a href="monitor.html" class="btn btn-secondary">Monitor live</a>
+                        <a href="settings.html" class="btn btn-secondary">Settings</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/ui.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/dashboard.js"></script>
+</body>
+
+</html>
