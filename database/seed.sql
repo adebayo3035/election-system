@@ -18,8 +18,8 @@ INSERT IGNORE INTO settings (setting_key, setting_value) VALUES
     ('registration_open',       '1');
 
 -- Default election (DRAFT) if none exists
-INSERT INTO elections (title, year, team_name, status, results_public)
-SELECT 'Kingrem Executive Election', 2027, 'Kingrem', 'draft', 1
+INSERT INTO elections (title, year, team_name, status, type, results_public)
+SELECT 'Kingrem Executive Election', 2027, 'Kingrem', 'draft', 'general', 1
 WHERE NOT EXISTS (SELECT 1 FROM elections);
 
 -- Default position: Coordinator, under the first election

@@ -7,12 +7,24 @@ $admin = require_admin();
 require_csrf_on_write();
 require_method('POST');
 
-$election = Election::current();
-if (!$election || $election['status'] !== 'draft') {
-    log_warning('candidates.photo.failed', ['reason' => 'invalid_state', 'state' => $election['status'] ?? 'none']);
+// Resolve target election
+$requestedId = isset($_POST['election_id']) ? (int)$_POST['election_id'] : null;
+$election = $requestedId !== null ? Election::find($requestedId) : Election::current();
+
+if (!$election) {
+    log_warning('candidates.photo.failed', ['reason' => 'no_election']);
+    json_err('not_found', 'Election not found.', 404);
+}
+if ($election['status'] !== 'draft') {
+    log_warning('candidates.photo.failed', ['reason' => 'invalid_state', 'state' => $election['status']]);
     json_err('invalid_state', 'Photos can only be changed in draft state.');
 }
+
 $position = coordinator_position((int)$election['id']);
+if (!$position) {
+    log_warning('candidates.photo.failed', ['reason' => 'no_position']);
+    json_err('no_position', 'Coordinator position missing.', 404);
+}
 $pid = (int)$position['id'];
 
 $id = (int)($_POST['id'] ?? 0);
@@ -36,6 +48,6 @@ try {
 $old = $cand['photo_path'];
 Candidate::update($id, ['photo_path' => $newPath]);
 delete_candidate_photo($old);
-audit('candidate.photo', ['candidate_id' => $id]);
+audit('candidate.photo', ['candidate_id' => $id, 'election_id' => (int)$election['id']]);
 log_info('candidates.photo.success', ['candidate_id' => $id, 'new_path' => $newPath]);
 json_ok(['candidate' => Candidate::find($id)]);

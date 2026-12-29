@@ -4,10 +4,20 @@ require_once __DIR__ . '/../../app/bootstrap.php';
 
 log_endpoint_entry('results');
 
-$election = Election::current();
-if (!$election) {
-    log_warning('results.failed', ['reason' => 'no_election']);
-    json_err('not_found', 'No election configured.', 404);
+// ---- Resolve election: ?election_id= or current ----
+$requestedId = isset($_GET['election_id']) ? (int)$_GET['election_id'] : null;
+if ($requestedId !== null) {
+    $election = Election::find($requestedId);
+    if (!$election) {
+        log_warning('results.failed', ['reason' => 'not_found', 'election_id' => $requestedId]);
+        json_err('not_found', 'Election not found.', 404);
+    }
+} else {
+    $election = Election::current();
+    if (!$election) {
+        log_warning('results.failed', ['reason' => 'no_election']);
+        json_err('not_found', 'No election configured.', 404);
+    }
 }
 $eid = (int)$election['id'];
 
@@ -16,11 +26,11 @@ $publicVisible = (int)$election['results_public'] === 1
     && strtolower((string)setting('results_visibility', 'public')) === 'public';
 
 if (!$isAdmin && !$publicVisible) {
-    log_warning('results.denied', ['reason' => 'not_public', 'is_admin' => $isAdmin]);
+    log_warning('results.denied', ['reason' => 'not_public', 'is_admin' => $isAdmin, 'election_id' => $eid]);
     json_err('forbidden', 'Results are not public yet.', 403);
 }
 if ($election['status'] !== 'ended') {
-    log_warning('results.failed', ['reason' => 'not_ended', 'state' => $election['status']]);
+    log_warning('results.failed', ['reason' => 'not_ended', 'state' => $election['status'], 'election_id' => $eid]);
     json_err('not_ready', 'Election has not ended.', 409);
 }
 
@@ -71,13 +81,16 @@ log_info('results.served', [
 
 json_ok([
     'election' => [
-        'id'         => (int)$election['id'],
-        'title'      => $election['title'],
-        'year'       => (int)$election['year'],
-        'team_name'  => $election['team_name'],
-        'status'     => $election['status'],
-        'started_at' => $election['started_at'],
-        'ended_at'   => $election['ended_at'],
+        'id'          => (int)$election['id'],
+        'title'       => $election['title'],
+        'description' => $election['description'] ?? null,
+        'notes'       => $election['notes'] ?? null,
+        'year'        => (int)$election['year'],
+        'team_name'   => $election['team_name'],
+        'type'        => $election['type'] ?? 'general',
+        'status'      => $election['status'],
+        'started_at'  => $election['started_at'],
+        'ended_at'    => $election['ended_at'],
     ],
     'stats' => [
         'tokens_total'    => $tokenStats['total'],

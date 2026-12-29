@@ -7,27 +7,58 @@ $admin = require_admin();
 require_csrf_on_write();
 
 $method = $_SERVER['REQUEST_METHOD'];
-$election = Election::current();
-if (!$election) {
-    log_warning('candidates.failed', ['reason' => 'no_election', 'method' => $method]);
-    json_err('not_found', 'No election configured.', 404);
+
+// ---- Resolve target election: ?election_id= or current ----
+$requestedId = isset($_GET['election_id']) ? (int)$_GET['election_id'] : null;
+if ($requestedId === null) {
+    $in = request_input();
+    if (!empty($in['election_id'])) $requestedId = (int)$in['election_id'];
 }
+
+if ($requestedId !== null) {
+    $election = Election::find($requestedId);
+    if (!$election) {
+        log_warning('candidates.failed', ['reason' => 'no_election', 'election_id' => $requestedId]);
+        json_err('not_found', 'Election not found.', 404);
+    }
+} else {
+    $election = Election::current();
+    if (!$election) {
+        log_warning('candidates.failed', ['reason' => 'no_election']);
+        json_err('not_found', 'No election configured.', 404);
+    }
+}
+
 $position = coordinator_position((int)$election['id']);
 if (!$position) {
-    log_warning('candidates.failed', ['reason' => 'no_position', 'method' => $method]);
+    log_warning('candidates.failed', ['reason' => 'no_position', 'election_id' => $election['id']]);
     json_err('no_position', 'Coordinator position missing.', 404);
 }
 $pid = (int)$position['id'];
+$eid = (int)$election['id'];
 
 if ($method === 'GET') {
     $candidates = Candidate::allForPosition($pid);
-    log_info('candidates.list.success', ['position_id' => $pid, 'count' => count($candidates)]);
-    json_ok(['candidates' => $candidates]);
+    log_info('candidates.list.success', [
+        'election_id' => $eid,
+        'position_id' => $pid,
+        'count'       => count($candidates),
+    ]);
+    json_ok([
+        'election' => [
+            'id'     => $eid,
+            'title'  => $election['title'],
+            'year'   => (int)$election['year'],
+            'type'   => $election['type'] ?? 'general',
+            'status' => $election['status'],
+        ],
+        'candidates' => $candidates,
+    ]);
 }
 
 if ($method === 'POST') {
     if ($election['status'] !== 'draft') {
-        log_warning('candidates.create.failed', ['reason' => 'invalid_state', 'state' => $election['status']]);
+        log_warning('candidates.create.failed', ['reason' => 'invalid_state', 'state' => $election['status'], 'election_id' => $eid]);
         json_err('invalid_state', 'Candidates can only be changed in draft state.');
     }
     $fullName = trim((string)($_POST['full_name'] ?? ''));
@@ -48,9 +79,10 @@ if ($method === 'POST') {
     }
 
     log_info('candidates.create.upload_received', [
-        'name' => $_FILES['photo']['name'] ?? null,
-        'size_kb' => round(($_FILES['photo']['size'] ?? 0) / 1024, 1),
-        'mime' => $_FILES['photo']['type'] ?? null,
+        'election_id' => $eid,
+        'name'        => $_FILES['photo']['name'] ?? null,
+        'size_kb'     => round(($_FILES['photo']['size'] ?? 0) / 1024, 1),
+        'mime'        => $_FILES['photo']['type'] ?? null,
     ]);
 
     try {
@@ -61,21 +93,21 @@ if ($method === 'POST') {
     }
 
     $id = Candidate::create($pid, $fullName, $nickname, $photoPath, $manifesto);
-    audit('candidate.create', ['candidate_id' => $id, 'name' => $fullName]);
-    log_info('candidates.create.success', ['candidate_id' => $id, 'position_id' => $pid]);
-    json_ok(['candidate' => Candidate::find($id)]);
+    audit('candidate.create', ['candidate_id' => $id, 'election_id' => $eid, 'name' => $fullName]);
+    log_info('candidates.create.success', ['candidate_id' => $id, 'position_id' => $pid, 'election_id' => $eid]);
+    json_ok(['candidate' => Candidate::find($id), 'election_id' => $eid]);
 }
 
 if ($method === 'PUT' || $method === 'PATCH') {
     if ($election['status'] !== 'draft') {
-        log_warning('candidates.update.failed', ['reason' => 'invalid_state', 'state' => $election['status']]);
+        log_warning('candidates.update.failed', ['reason' => 'invalid_state', 'state' => $election['status'], 'election_id' => $eid]);
         json_err('invalid_state', 'Candidates can only be changed in draft state.');
     }
     $in = request_input();
     $id = (int)($in['id'] ?? 0);
     $cand = Candidate::find($id);
     if (!$cand || (int)$cand['position_id'] !== $pid) {
-        log_warning('candidates.update.failed', ['reason' => 'not_found', 'candidate_id' => $id]);
+        log_warning('candidates.update.failed', ['reason' => 'not_found', 'candidate_id' => $id, 'election_id' => $eid]);
         json_err('not_found', 'Candidate not found.', 404);
     }
 
@@ -90,21 +122,21 @@ if ($method === 'PUT' || $method === 'PATCH') {
     if (isset($in['is_active'])) $fields['is_active'] = $in['is_active'] ? 1 : 0;
 
     if ($fields) Candidate::update($id, $fields);
-    audit('candidate.update', ['candidate_id' => $id, 'fields' => array_keys($fields)]);
-    log_info('candidates.update.success', ['candidate_id' => $id, 'fields' => array_keys($fields)]);
+    audit('candidate.update', ['candidate_id' => $id, 'election_id' => $eid, 'fields' => array_keys($fields)]);
+    log_info('candidates.update.success', ['candidate_id' => $id, 'election_id' => $eid, 'fields' => array_keys($fields)]);
     json_ok(['candidate' => Candidate::find($id)]);
 }
 
 if ($method === 'DELETE') {
     if ($election['status'] !== 'draft') {
-        log_warning('candidates.delete.failed', ['reason' => 'invalid_state', 'state' => $election['status']]);
+        log_warning('candidates.delete.failed', ['reason' => 'invalid_state', 'state' => $election['status'], 'election_id' => $eid]);
         json_err('invalid_state', 'Candidates can only be deleted in draft state.');
     }
     $in = request_input();
     $id = (int)($in['id'] ?? 0);
     $cand = Candidate::find($id);
     if (!$cand || (int)$cand['position_id'] !== $pid) {
-        log_warning('candidates.delete.failed', ['reason' => 'not_found', 'candidate_id' => $id]);
+        log_warning('candidates.delete.failed', ['reason' => 'not_found', 'candidate_id' => $id, 'election_id' => $eid]);
         json_err('not_found', 'Candidate not found.', 404);
     }
     if (Candidate::voteCount($id) > 0) {
@@ -114,8 +146,8 @@ if ($method === 'DELETE') {
 
     delete_candidate_photo($cand['photo_path']);
     Candidate::delete($id);
-    audit('candidate.delete', ['candidate_id' => $id, 'name' => $cand['full_name']]);
-    log_info('candidates.delete.success', ['candidate_id' => $id]);
+    audit('candidate.delete', ['candidate_id' => $id, 'election_id' => $eid, 'name' => $cand['full_name']]);
+    log_info('candidates.delete.success', ['candidate_id' => $id, 'election_id' => $eid]);
     json_ok();
 }
 

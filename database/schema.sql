@@ -45,14 +45,19 @@ CREATE TABLE IF NOT EXISTS invite_codes (
 CREATE TABLE IF NOT EXISTS elections (
     id              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     title           VARCHAR(190)    NOT NULL,
+    description     TEXT            NULL,
+    notes           TEXT            NULL,
     year            SMALLINT UNSIGNED NOT NULL,
     team_name       VARCHAR(120)    NOT NULL DEFAULT 'Kingrem',
     status          ENUM('draft','active','ended') NOT NULL DEFAULT 'draft',
+    type            ENUM('general','by_election') NOT NULL DEFAULT 'general',
     started_at      DATETIME        NULL,
     ended_at        DATETIME        NULL,
     results_public  TINYINT(1)      NOT NULL DEFAULT 1,
+    active_guard    TINYINT GENERATED ALWAYS AS (IF(status = 'active', 1, NULL)) STORED,
     created_at      DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at      DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_elections_active_guard (active_guard),
     KEY idx_elections_status (status),
     KEY idx_elections_year (year)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

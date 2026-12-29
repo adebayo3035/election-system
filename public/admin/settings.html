@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="../assets/css/base.css">
     <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
+
 <body>
     <div class="admin-shell">
         <aside class="sidebar">
@@ -14,6 +16,7 @@
                 <div class="brand-logo">K</div>
                 <div><span class="brand-name">Kingrem</span></div>
             </div>
+            <div id="sidebar-election"></div>
             <nav id="sidebar-nav"></nav>
             <div class="sidebar-footer">
                 <span class="admin-name"></span>
@@ -41,7 +44,8 @@
                     <div class="field">
                         <label class="label">Brand color</label>
                         <div class="row">
-                            <input type="color" id="s-brand_color_picker" style="height:40px;width:60px;padding:0;border:1px solid var(--border-strong);border-radius:6px;background:#fff;">
+                            <input type="color" id="s-brand_color_picker"
+                                style="height:40px;width:60px;padding:0;border:1px solid var(--border-strong);border-radius:6px;background:#fff;">
                             <input class="input mono" id="s-brand_color" style="max-width:180px;">
                         </div>
                     </div>
@@ -111,11 +115,13 @@
                     <h2 class="card-title">Admin invites</h2>
                 </div>
                 <div class="card-pad">
-                    <p class="muted mb-2">Generate a single-use invite code to let another person create an admin account.</p>
+                    <p class="muted mb-2">Generate a single-use invite code to let another person create an admin
+                        account.</p>
                     <div class="row">
                         <button class="btn" id="gen-invite-btn">Generate invite code</button>
                         <span class="muted">or</span>
-                        <input class="input" type="number" id="invite-hours" placeholder="Hours (optional)" style="max-width:200px;">
+                        <input class="input" type="number" id="invite-hours" placeholder="Hours (optional)"
+                            style="max-width:200px;">
                     </div>
                     <div class="mt-2" id="invite-result"></div>
                 </div>
@@ -133,4 +139,5 @@
     <script src="../assets/js/app.js"></script>
     <script src="../assets/js/settings.js"></script>
 </body>
+
 </html>
